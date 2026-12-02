@@ -1,0 +1,841 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Resmi SMPN 3 Batu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 800: '#102a4c', 900: '#0a1d37', 950: '#061224' },
+                        gold: { 400: '#facc15', 500: '#eab308', 600: '#ca8a04' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient { background: linear-gradient(135deg, #0a1d37 0%, #153e75 65%, #1e4e8c 100%); }
+        .card-hover { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -6px rgba(10, 29, 55, 0.12); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-navy-900 selection:text-gold-400">
+
+    <!-- HEADER KEMITRAAN -->
+    <header class="bg-white border-b-4 border-gold-500 shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-5">
+                    <!-- 1. UM -->
+                    <div class="flex items-center space-x-2.5 bg-slate-50/80 px-3 py-1.5 rounded-xl border border-slate-200/70">
+                        <img src="https://lh3.googleusercontent.com/d/1XI10vCNfxLjQkOdASntwStiiqSIzTOWQ" alt="Logo UM" class="h-10 sm:h-11 w-auto object-contain" onerror="this.onerror=null; this.src='https://placehold.co/48x48/0a1d37/facc15?text=UM';">
+                        <div class="text-left leading-tight">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-navy-800">Universitas</span>
+                            <span class="block text-xs font-extrabold text-navy-900">Negeri Malang</span>
+                        </div>
+                    </div>
+                    <div class="hidden sm:block h-8 w-px bg-slate-200"></div>
+                    <!-- 2. UM Mengajar -->
+                    <div class="flex items-center space-x-2.5 bg-amber-50/70 px-3 py-1.5 rounded-xl border border-amber-200/80">
+                        <img src="https://lh3.googleusercontent.com/d/1_QLoryK5m466mOzDG4jkx1B8Kg974PKn" alt="Logo UM Mengajar" class="h-10 sm:h-11 w-auto object-contain rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/48x48/0a1d37/facc15?text=UMM';">
+                        <div class="text-left leading-tight">
+                            <span class="inline-block bg-gold-400 text-navy-950 text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider mb-0.5">Program Kemitraan</span>
+                            <span class="block text-xs sm:text-sm font-extrabold text-navy-900 tracking-tight">UM Mengajar</span>
+                        </div>
+                    </div>
+                    <div class="hidden sm:block h-8 w-px bg-slate-200"></div>
+                    <!-- 3. SMPN 3 Batu -->
+                    <div class="flex items-center space-x-3">
+                        <img src="https://lh3.googleusercontent.com/d/16Dp__xdaAIB0uaqRj9ndfLYOv0cfQqbt" alt="Logo SMPN 3 Batu" class="h-11 sm:h-12 w-auto object-contain drop-shadow-sm" onerror="this.onerror=null; this.src='https://placehold.co/48x48/0a1d37/facc15?text=SMP3';">
+                        <div class="text-left">
+                            <h1 class="text-base sm:text-xl font-extrabold text-navy-900 tracking-tight leading-none">SMPN 3 BATU</h1>
+                            <p class="text-[11px] sm:text-xs font-semibold text-amber-600 mt-1 flex items-center gap-1">
+                                <i class="fas fa-award text-gold-500"></i> ESTIBA JUARA — Bersih, Peduli, Berkarakter, & Berprestasi!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Role & Login -->
+                <div class="flex items-center gap-2.5 sm:gap-3 w-full lg:w-auto justify-between lg:justify-end border-t lg:border-t-0 pt-2.5 lg:pt-0 border-slate-100">
+                    <div id="roleBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                        <i class="fas fa-user-graduate text-navy-800"></i>
+                        <span>Mode Siswa (View-Only)</span>
+                    </div>
+                    <div id="authActionContainer">
+                        <button type="button" onclick="openLoginModal()" class="bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition shadow-sm flex items-center gap-2 cursor-pointer">
+                            <i class="fas fa-lock text-gold-400"></i>
+                            <span>Login Guru</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER MODE GURU -->
+    <div id="guruControlBanner" class="hidden bg-gradient-to-r from-amber-500 via-gold-400 to-amber-500 text-navy-950 px-4 py-2.5 shadow-inner border-b border-amber-600/20">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-semibold">
+            <div class="flex items-center gap-2 text-center sm:text-left">
+                <i class="fas fa-shield-alt text-navy-900 text-base"></i>
+                <span>Panel Kendali Guru Aktif — Data & file langsung tersimpan otomatis ke Google Sheets & Google Drive.</span>
+            </div>
+            <span class="bg-navy-900 text-gold-400 text-[11px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider shrink-0">Akses Penuh (Admin)</span>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero-gradient text-white py-7 sm:py-9 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1 rounded-full text-xs font-medium text-gold-400 mb-3">
+                    <i class="fas fa-satellite-dish"></i> Sistem Informasi & Inventaris Sekolah Terpadu
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug mb-2">Portal Digital Informasi & Sarana SMPN 3 Batu</h2>
+                <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">Akses informasi jadwal kegiatan akademik, koleksi e-book perpustakaan, serta pendataan inventaris sarana prasarana dan Laboratorium IPA secara transparan dan real-time.</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full md:w-auto shrink-0">
+                <div onclick="switchTab('jadwal')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 rounded-xl p-3 text-center cursor-pointer transition">
+                    <div id="stat-jadwal" class="text-xl sm:text-2xl font-extrabold text-gold-400">0</div>
+                    <div class="text-[11px] text-slate-200 font-medium">Jadwal</div>
+                </div>
+                <div onclick="switchTab('ebook')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 rounded-xl p-3 text-center cursor-pointer transition">
+                    <div id="stat-ebook" class="text-xl sm:text-2xl font-extrabold text-gold-400">0</div>
+                    <div class="text-[11px] text-slate-200 font-medium">E-Book</div>
+                </div>
+                <div onclick="switchTab('sarpras')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 rounded-xl p-3 text-center cursor-pointer transition">
+                    <div id="stat-sarpras" class="text-xl sm:text-2xl font-extrabold text-gold-400">0</div>
+                    <div class="text-[11px] text-slate-200 font-medium">Sarpras</div>
+                </div>
+                <div onclick="switchTab('labipa')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 rounded-xl p-3 text-center cursor-pointer transition">
+                    <div id="stat-labipa" class="text-xl sm:text-2xl font-extrabold text-gold-400">0</div>
+                    <div class="text-[11px] text-slate-200 font-medium">Lab IPA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="bg-navy-900 text-white shadow-md sticky top-[72px] lg:top-[76px] z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex overflow-x-auto no-scrollbar space-x-1 sm:space-x-2 py-1">
+                <button type="button" onclick="switchTab('beranda')" id="tab-beranda" class="tab-btn active flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-3 border-gold-400 bg-white/10 text-gold-400 whitespace-nowrap rounded-t-lg transition cursor-pointer">
+                    <i class="fas fa-home"></i><span>Beranda</span>
+                </button>
+                <button type="button" onclick="switchTab('jadwal')" id="tab-jadwal" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-medium border-b-3 border-transparent text-slate-300 hover:text-white hover:bg-white/5 whitespace-nowrap rounded-t-lg transition cursor-pointer">
+                    <i class="fas fa-calendar-alt"></i><span>1. Jadwal Terbaru Sekolah</span>
+                </button>
+                <button type="button" onclick="switchTab('ebook')" id="tab-ebook" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-medium border-b-3 border-transparent text-slate-300 hover:text-white hover:bg-white/5 whitespace-nowrap rounded-t-lg transition cursor-pointer">
+                    <i class="fas fa-book-open"></i><span>2. E-Book Perpustakaan</span>
+                </button>
+                <button type="button" onclick="switchTab('sarpras')" id="tab-sarpras" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-medium border-b-3 border-transparent text-slate-300 hover:text-white hover:bg-white/5 whitespace-nowrap rounded-t-lg transition cursor-pointer">
+                    <i class="fas fa-building"></i><span>3. Sarana Prasarana</span>
+                </button>
+                <button type="button" onclick="switchTab('labipa')" id="tab-labipa" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-medium border-b-3 border-transparent text-slate-300 hover:text-white hover:bg-white/5 whitespace-nowrap rounded-t-lg transition cursor-pointer">
+                    <i class="fas fa-flask"></i><span>4. Lab IPA</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-grow w-full">
+        <!-- BERANDA -->
+        <div id="berandaView" class="space-y-8">
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 mb-3">
+                            <i class="fas fa-handshake text-amber-600"></i> Kolaborasi Pendidikan Digital
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-navy-900 mb-2">Selamat Datang di Portal Resmi SMPN 3 Batu</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            Portal ini merupakan hasil sinergi antara <strong>SMP Negeri 3 Batu</strong> bersama <strong>Universitas Negeri Malang (UM)</strong> melalui program <strong>UM Mengajar</strong> untuk mewujudkan tata kelola informasi akademik dan inventaris sekolah yang modern, akurat, dan mudah diakses.
+                        </p>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button type="button" onclick="switchTab('jadwal')" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer">
+                                <i class="fas fa-calendar-alt text-gold-400"></i> Lihat Jadwal Sekolah
+                            </button>
+                            <button type="button" onclick="switchTab('ebook')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer">
+                                <i class="fas fa-book-open text-emerald-600"></i> Jelajahi E-Book
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 lg:w-80 shrink-0">
+                        <div class="flex items-center gap-3 mb-3 pb-3 border-b border-slate-200/80">
+                            <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center font-bold text-base"><i class="fas fa-school"></i></div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm">Profil & Visi Sekolah</h4>
+                                <p class="text-[11px] text-slate-500">NPSN: 20536841 • Kota Batu</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-600">
+                            <li class="flex items-start gap-2"><i class="fas fa-check-circle text-emerald-500 mt-0.5"></i><span><strong>Motto:</strong> ESTIBA JUARA — Bersih, Peduli, Berkarakter, & Berprestasi!</span></li>
+                            <li class="flex items-start gap-2"><i class="fas fa-check-circle text-emerald-500 mt-0.5"></i><span><strong>Kemitraan:</strong> Universitas Negeri Malang & UM Mengajar</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-base sm:text-lg font-bold text-navy-900 mb-3">Ringkasan Data & Inventaris Sekolah</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div onclick="switchTab('jadwal')" class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs card-hover cursor-pointer group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-lg group-hover:bg-navy-900 group-hover:text-gold-400 transition"><i class="fas fa-calendar-alt"></i></div>
+                            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">Buka &rarr;</span>
+                        </div>
+                        <div id="home-stat-jadwal" class="text-2xl sm:text-3xl font-extrabold text-navy-900">0</div>
+                        <div class="text-sm font-bold text-slate-700 mt-0.5">Jadwal Terbaru Sekolah</div>
+                    </div>
+                    <div onclick="switchTab('ebook')" class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs card-hover cursor-pointer group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-lg group-hover:bg-navy-900 group-hover:text-gold-400 transition"><i class="fas fa-book-open"></i></div>
+                            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Buka &rarr;</span>
+                        </div>
+                        <div id="home-stat-ebook" class="text-2xl sm:text-3xl font-extrabold text-navy-900">0</div>
+                        <div class="text-sm font-bold text-slate-700 mt-0.5">E-Book Perpustakaan</div>
+                    </div>
+                    <div onclick="switchTab('sarpras')" class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs card-hover cursor-pointer group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center text-lg group-hover:bg-navy-900 group-hover:text-gold-400 transition"><i class="fas fa-building"></i></div>
+                            <span class="text-xs font-semibold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-full">Buka &rarr;</span>
+                        </div>
+                        <div id="home-stat-sarpras" class="text-2xl sm:text-3xl font-extrabold text-navy-900">0</div>
+                        <div class="text-sm font-bold text-slate-700 mt-0.5">Sarana Prasarana</div>
+                    </div>
+                    <div onclick="switchTab('labipa')" class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs card-hover cursor-pointer group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-cyan-100 text-cyan-800 flex items-center justify-center text-lg group-hover:bg-navy-900 group-hover:text-gold-400 transition"><i class="fas fa-flask"></i></div>
+                            <span class="text-xs font-semibold text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-full">Buka &rarr;</span>
+                        </div>
+                        <div id="home-stat-labipa" class="text-2xl sm:text-3xl font-extrabold text-navy-900">0</div>
+                        <div class="text-sm font-bold text-slate-700 mt-0.5">Lab IPA</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-base sm:text-lg font-bold text-navy-900 mb-3 flex items-center gap-2"><i class="fas fa-bolt text-gold-500"></i> Pembaruan Terbaru (Klik kartu untuk membuka)</h4>
+                <div id="latestUpdatesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            </div>
+        </div>
+
+        <!-- KATEGORI VIEW -->
+        <div id="categoryView" class="hidden">
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="categoryBadgeIcon" class="w-8 h-8 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center text-sm"><i class="fas fa-calendar-alt"></i></span>
+                        <h3 id="sectionTitle" class="text-lg sm:text-xl font-bold text-navy-900">Jadwal Terbaru Sekolah</h3>
+                    </div>
+                    <p id="sectionSubtitle" class="text-xs text-slate-500 mt-1">Agenda akademik dan kegiatan SMPN 3 Batu.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div class="relative flex-grow sm:w-64">
+                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Cari judul atau keterangan..." class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800">
+                        <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"><i class="fas fa-times-circle"></i></button>
+                    </div>
+                    <button type="button" id="btnTambahData" onclick="openAddModal()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer shrink-0">
+                        <i class="fas fa-plus-circle"></i><span>+ Tambah Informasi Baru</span>
+                    </button>
+                </div>
+            </div>
+            <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-950 text-slate-400 text-xs py-7 border-t border-navy-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-bold text-white text-sm mb-1">PORTAL RESMI SMP NEGERI 3 BATU</p>
+                <p>Jl. Ir. Soekarno No. 88, Beji, Kec. Junrejo, Kota Batu, Jawa Timur 65326</p>
+            </div>
+            <div class="sm:text-right">
+                <p class="text-gold-400 font-semibold">Kemitraan Universitas Negeri Malang & UM Mengajar</p>
+                <p class="mt-0.5 text-slate-500">&copy; 2026 SMPN 3 Batu. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL LOGIN -->
+    <div id="loginModal" class="fixed inset-0 bg-navy-950/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-navy-900 px-6 py-4 flex items-center justify-between text-white">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-gold-400 text-navy-950 flex items-center justify-center font-bold"><i class="fas fa-user-shield"></i></div>
+                    <div>
+                        <h3 class="font-bold text-base leading-tight">Login Akses Guru</h3>
+                        <p class="text-[11px] text-slate-300">Verifikasi Pengelola Portal SMPN 3 Batu</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeLoginModal()" class="text-slate-300 hover:text-white p-1 rounded-lg cursor-pointer"><i class="fas fa-times text-lg"></i></button>
+            </div>
+            <div class="p-6">
+                <div id="loginErrorMsg" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-medium px-3.5 py-2.5 rounded-xl mb-4 flex items-center gap-2">
+                    <i class="fas fa-exclamation-circle text-red-500"></i><span id="loginErrorText">Username atau Password salah!</span>
+                </div>
+                <form onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Username Guru</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="usernameInput" required autocomplete="off" placeholder="Masukkan username..." class="w-full pl-9 pr-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+                        <div class="relative">
+                            <i class="fas fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="password" id="passwordInput" required placeholder="Masukkan password..." class="w-full pl-9 pr-10 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-800">
+                            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 p-1 cursor-pointer">
+                                <i id="passwordEyeIcon" class="fas fa-eye text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="pt-2 flex items-center justify-end gap-2.5">
+                        <button type="button" onclick="closeLoginModal()" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Batal</button>
+                        <button type="submit" id="btnLoginSubmit" class="bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm flex items-center gap-2 cursor-pointer">
+                            <i class="fas fa-sign-in-alt text-gold-400"></i> Masuk Panel Guru
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TAMBAH DATA -->
+    <div id="addModal" class="fixed inset-0 bg-navy-950/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <div class="bg-emerald-700 px-6 py-4 flex items-center justify-between text-white">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center"><i class="fas fa-plus"></i></div>
+                    <div>
+                        <h3 id="addModalTitle" class="font-bold text-base leading-tight">Tambah Data Baru</h3>
+                        <p class="text-[11px] text-emerald-100">Simpan ke Google Sheets & Google Drive</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAddModal()" class="text-emerald-100 hover:text-white p-1 rounded-lg cursor-pointer"><i class="fas fa-times text-lg"></i></button>
+            </div>
+            <form onsubmit="handleSaveData(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Judul Informasi / Nama Item *</label>
+                    <input type="text" id="inputJudul" required placeholder="Contoh: Modul IPA Bab 3 / Jadwal PTS..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kategori / Status *</label>
+                        <input type="text" id="inputTag" required placeholder="Contoh: Kelas VIII / Kondisi Baik" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Waktu / Jumlah / Lokasi *</label>
+                        <input type="text" id="inputMeta" required placeholder="Contoh: 120 Halaman / 15 Unit" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Lengkap *</label>
+                    <textarea id="inputDetail" rows="2" required placeholder="Tuliskan deskripsi singkat..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-bold text-navy-900 flex items-center gap-1.5"><i class="fas fa-paperclip text-emerald-600"></i> Lampiran Dokumen / Media</label>
+                        <span class="text-[10px] text-slate-500 font-medium">PDF • Link • Word • JPG</span>
+                    </div>
+                    <select id="inputFileType" onchange="toggleAttachmentFields()" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl font-medium">
+                        <option value="none">Tanpa Lampiran Dokumen</option>
+                        <option value="pdf">Dokumen PDF (.pdf)</option>
+                        <option value="link">Tautan / Link Eksternal (URL)</option>
+                        <option value="word">Dokumen Word (.doc / .docx)</option>
+                        <option value="jpg">Gambar / Foto (.jpg / .png)</option>
+                    </select>
+                    <div id="attachmentInputGroup" class="hidden space-y-2.5 pt-1">
+                        <input type="url" id="inputFileUrl" placeholder="Tempel Link URL (jika ada)..." class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg">
+                        <div id="localFileUploadWrapper">
+                            <p class="text-[11px] text-slate-500 mb-1">Atau unggah file langsung ke Google Drive:</p>
+                            <input type="file" id="inputLocalFile" onchange="handleLocalFileSelect(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 cursor-pointer">
+                            <p id="selectedFileInfo" class="hidden text-[11px] text-emerald-700 font-medium mt-1"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Batal</button>
+                    <button type="submit" id="btnSubmitSave" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm flex items-center gap-2 cursor-pointer">
+                        <i class="fas fa-save"></i> Simpan Data
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL VIEWER -->
+    <div id="viewerModal" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm hidden items-center justify-center z-50 p-3 sm:p-5">
+        <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="bg-navy-900 px-5 py-4 flex items-center justify-between text-white shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-gold-400 text-navy-950 flex items-center justify-center font-bold shrink-0"><i class="fas fa-folder-open"></i></div>
+                    <div class="min-w-0">
+                        <span id="viewerCategoryLabel" class="text-[10px] font-bold uppercase tracking-wider text-gold-400 block">Folder Dokumen</span>
+                        <h3 id="viewerTitle" class="font-bold text-sm sm:text-base truncate">Judul Dokumen</h3>
+                    </div>
+                </div>
+                <button type="button" onclick="closeViewerModal()" class="text-slate-300 hover:text-white p-1.5 rounded-lg cursor-pointer shrink-0"><i class="fas fa-times text-lg"></i></button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-4 flex-grow">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span id="viewerTag" class="px-2.5 py-1 rounded-full font-bold bg-blue-100 text-blue-800">Tag</span>
+                    <span id="viewerMeta" class="px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-700">Meta</span>
+                    <span id="viewerFileBadge" class="hidden px-2.5 py-1 rounded-full font-bold bg-emerald-100 text-emerald-800">Format</span>
+                </div>
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <p id="viewerDetail"></p>
+                </div>
+                <div id="viewerPreviewContainer" class="hidden rounded-xl border border-slate-200 overflow-hidden bg-slate-100"></div>
+            </div>
+            <div class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <span id="viewerFileNameText" class="text-xs text-slate-500 truncate max-w-xs"></span>
+                <div class="flex items-center gap-2 ml-auto">
+                    <a id="viewerOpenNewTabBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold px-4 py-2 rounded-xl items-center gap-1.5">
+                        <i class="fas fa-external-link-alt text-gold-400"></i> Buka di Tab Baru
+                    </a>
+                    <button type="button" onclick="closeViewerModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-4 py-2 rounded-xl cursor-pointer">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl border border-gold-500/40 flex items-center gap-3 text-xs sm:text-sm font-medium">
+            <i id="toastIcon" class="fas fa-check-circle text-gold-400 text-base"></i>
+            <span id="toastMessage">Notifikasi</span>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_DATA = {
+            jadwal: [{ id: 'jdw-1', judul: 'Asesmen Sumatif Tengah Semester (ASTS) Genap', tag: 'Akademik', meta: '10 - 15 Maret 2026', detail: 'Pelaksanaan ujian berbasis komputer (CBT) pukul 07.30 WIB.', fileType: 'none', fileName: '', fileUrl: '' }],
+            ebook: [{ id: 'ebk-1', judul: 'Ilmu Pengetahuan Alam (IPA) Kelas VII', tag: 'Kelas VII', meta: '264 Halaman • PDF', detail: 'Buku teks utama siswa Kurikulum Merdeka.', fileType: 'pdf', fileName: 'IPA_VII.pdf', fileUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' }],
+            sarpras: [{ id: 'srp-1', judul: 'Ruang Kelas Multimedia (24 Rombel)', tag: 'Kondisi Baik', meta: '24 Ruang', detail: 'Dilengkapi proyektor LCD dan Wi-Fi sekolah.', fileType: 'none', fileName: '', fileUrl: '' }],
+            labipa: [{ id: 'lab-1', judul: 'Mikroskop Binokuler Siswa', tag: 'Siap Pakai', meta: '18 Unit', detail: 'Perbesaran hingga 1000x dengan iluminator LED.', fileType: 'none', fileName: '', fileUrl: '' }]
+        };
+
+        const CATEGORY_META = {
+            jadwal: { title: '1. Jadwal Terbaru Sekolah', subtitle: 'Agenda akademik dan kegiatan SMPN 3 Batu.', icon: 'fa-calendar-alt', badgeBg: 'bg-blue-100 text-blue-800', metaIcon: 'fa-clock', formTitle: 'Tambah Jadwal Baru' },
+            ebook: { title: '2. E-Book Perpustakaan', subtitle: 'Koleksi buku digital, PDF, Word, dan materi belajar.', icon: 'fa-book-open', badgeBg: 'bg-emerald-100 text-emerald-800', metaIcon: 'fa-file-pdf', formTitle: 'Tambah E-Book Baru' },
+            sarpras: { title: '3. Sarana Prasarana', subtitle: 'Inventaris fasilitas dan ruang sekolah.', icon: 'fa-building', badgeBg: 'bg-purple-100 text-purple-800', metaIcon: 'fa-map-marker-alt', formTitle: 'Tambah Sarpras Baru' },
+            labipa: { title: '4. Laboratorium IPA', subtitle: 'Inventaris alat praktikum sains.', icon: 'fa-flask', badgeBg: 'bg-cyan-100 text-cyan-800', metaIcon: 'fa-vials', formTitle: 'Tambah Alat Lab IPA' }
+        };
+
+        const FILE_TYPE_STYLES = {
+            pdf: { label: 'PDF', icon: 'fa-file-pdf', color: 'bg-rose-100 text-rose-700 border-rose-200' },
+            link: { label: 'Link', icon: 'fa-link', color: 'bg-sky-100 text-sky-700 border-sky-200' },
+            word: { label: 'Word', icon: 'fa-file-word', color: 'bg-blue-100 text-blue-700 border-blue-200' },
+            jpg: { label: 'JPG', icon: 'fa-file-image', color: 'bg-amber-100 text-amber-800 border-amber-200' }
+        };
+
+        let isGuruLoggedIn = false;
+        let currentTab = 'beranda';
+        let searchQuery = '';
+        let portalData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        let selectedFileBase64 = null;
+        let selectedFileMime = null;
+        let selectedFileName = null;
+
+        function loadState() {
+            if (sessionStorage.getItem('smpn3batu_guru_auth') === 'true') isGuruLoggedIn = true;
+            updateRoleUI();
+
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(data => {
+                    if (data) {
+                        ['jadwal', 'ebook', 'sarpras', 'labipa'].forEach(k => {
+                            if (Array.isArray(data[k]) && data[k].length > 0) portalData[k] = data[k];
+                        });
+                    }
+                    updateStats();
+                    switchTab(currentTab);
+                }).getAllPortalData();
+            }
+            updateStats();
+            switchTab('beranda');
+        }
+
+        function updateStats() {
+            ['jadwal', 'ebook', 'sarpras', 'labipa'].forEach(cat => {
+                const count = (portalData[cat] || []).length;
+                if (document.getElementById('stat-' + cat)) document.getElementById('stat-' + cat).textContent = count;
+                if (document.getElementById('home-stat-' + cat)) document.getElementById('home-stat-' + cat).textContent = count;
+            });
+        }
+
+        function updateRoleUI() {
+            const roleBadge = document.getElementById('roleBadge');
+            const authContainer = document.getElementById('authActionContainer');
+            const guruBanner = document.getElementById('guruControlBanner');
+            const btnTambah = document.getElementById('btnTambahData');
+
+            if (isGuruLoggedIn) {
+                roleBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300';
+                roleBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><i class="fas fa-chalkboard-teacher text-amber-700"></i><span>Mode Guru (Full Control)</span>';
+                authContainer.innerHTML = '<button type="button" onclick="handleLogout()" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl flex items-center gap-2 cursor-pointer"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>';
+                guruBanner.classList.remove('hidden');
+                if (currentTab !== 'beranda') btnTambah.classList.remove('hidden');
+            } else {
+                roleBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+                roleBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span><i class="fas fa-user-graduate text-navy-800"></i><span>Mode Siswa (View-Only)</span>';
+                authContainer.innerHTML = '<button type="button" onclick="openLoginModal()" class="bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl flex items-center gap-2 cursor-pointer"><i class="fas fa-lock text-gold-400"></i><span>Login Guru</span></button>';
+                guruBanner.classList.add('hidden');
+                btnTambah.classList.add('hidden');
+            }
+            if (currentTab !== 'beranda') renderCards();
+        }
+
+        function switchTab(tabKey) {
+            currentTab = tabKey;
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-gold-400', 'bg-white/10', 'text-gold-400', 'font-semibold');
+                btn.classList.add('border-transparent', 'text-slate-300', 'font-medium');
+            });
+            const activeBtn = document.getElementById('tab-' + tabKey);
+            activeBtn.classList.remove('border-transparent', 'text-slate-300', 'font-medium');
+            activeBtn.classList.add('border-gold-400', 'bg-white/10', 'text-gold-400', 'font-semibold');
+
+            const berandaView = document.getElementById('berandaView');
+            const categoryView = document.getElementById('categoryView');
+            const btnTambah = document.getElementById('btnTambahData');
+
+            if (tabKey === 'beranda') {
+                berandaView.classList.remove('hidden');
+                categoryView.classList.add('hidden');
+                btnTambah.classList.add('hidden');
+                renderHomeLatestUpdates();
+            } else {
+                berandaView.classList.add('hidden');
+                categoryView.classList.remove('hidden');
+                if (isGuruLoggedIn) btnTambah.classList.remove('hidden');
+                else btnTambah.classList.add('hidden');
+
+                const meta = CATEGORY_META[tabKey];
+                document.getElementById('sectionTitle').textContent = meta.title;
+                document.getElementById('sectionSubtitle').textContent = meta.subtitle;
+                document.getElementById('categoryBadgeIcon').innerHTML = '<i class="fas ' + meta.icon + '"></i>';
+                renderCards();
+            }
+        }
+
+        function openCardByIndex(cat, idx) {
+            const list = portalData[cat] || [];
+            if (list[idx]) {
+                showItemDetailModal(cat, list[idx]);
+            }
+        }
+
+        function renderHomeLatestUpdates() {
+            const container = document.getElementById('latestUpdatesContainer');
+            const categories = ['jadwal', 'ebook', 'sarpras', 'labipa'];
+            const labels = { jadwal: 'Jadwal', ebook: 'E-Book', sarpras: 'Sarpras', labipa: 'Lab IPA' };
+
+            container.innerHTML = categories.map(cat => {
+                const list = portalData[cat] || [];
+                const meta = CATEGORY_META[cat];
+                if (list.length === 0) return '';
+                const item = list[0];
+                const fStyle = item.fileType && FILE_TYPE_STYLES[item.fileType] ? FILE_TYPE_STYLES[item.fileType] : null;
+                return `
+                    <div onclick="openCardByIndex('${cat}', 0)" class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs card-hover flex flex-col justify-between cursor-pointer group">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-full ${meta.badgeBg}"><i class="fas ${meta.icon}"></i> ${labels[cat]}</span>
+                                ${fStyle ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md border ${fStyle.color}"><i class="fas ${fStyle.icon}"></i> ${fStyle.label}</span>` : ''}
+                            </div>
+                            <h5 class="font-bold text-navy-900 text-sm leading-snug line-clamp-2 mb-1.5 group-hover:text-blue-800">${escapeHtml(item.judul)}</h5>
+                            <p class="text-[11px] text-slate-500 line-clamp-2 mb-3">${escapeHtml(item.detail)}</p>
+                        </div>
+                        <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-medium text-slate-600">
+                            <span class="truncate"><i class="fas ${meta.metaIcon} text-amber-500 mr-1"></i> ${escapeHtml(item.meta)}</span>
+                            <span class="text-navy-800 font-bold shrink-0 ml-2">Buka &rarr;</span>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function handleSearch() {
+            searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', searchQuery.length === 0);
+            renderCards();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            searchQuery = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderCards();
+        }
+
+        function renderCards() {
+            if (currentTab === 'beranda') return;
+            const container = document.getElementById('cardsContainer');
+            const meta = CATEGORY_META[currentTab];
+            const rawList = portalData[currentTab] || [];
+
+            const mapped = rawList.map((item, idx) => ({ item, idx })).filter(({ item }) => {
+                if (!searchQuery) return true;
+                return (item.judul || '').toLowerCase().includes(searchQuery) || (item.detail || '').toLowerCase().includes(searchQuery);
+            });
+
+            if (mapped.length === 0) {
+                container.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-500 text-xs">Belum ada informasi pada kategori ini.</div>';
+                return;
+            }
+
+            container.innerHTML = mapped.map(({ item, idx }) => {
+                const fStyle = item.fileType && FILE_TYPE_STYLES[item.fileType] ? FILE_TYPE_STYLES[item.fileType] : null;
+                return `
+                <article onclick="openCardByIndex('${currentTab}', ${idx})" class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs card-hover flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full ${meta.badgeBg}"><i class="fas ${meta.icon} text-[10px]"></i> ${escapeHtml(item.tag)}</span>
+                                ${fStyle ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md border ${fStyle.color}"><i class="fas ${fStyle.icon}"></i> ${fStyle.label}</span>` : ''}
+                            </div>
+                            ${isGuruLoggedIn ? `<button type="button" onclick="event.stopPropagation(); deleteItemByIndex(${idx})" class="text-slate-400 hover:text-red-600 w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer"><i class="fas fa-trash-alt text-xs"></i></button>` : ''}
+                        </div>
+                        <h4 class="font-bold text-navy-900 text-base leading-snug mb-2 group-hover:text-blue-800">${escapeHtml(item.judul)}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4 line-clamp-3">${escapeHtml(item.detail)}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-700">
+                        <span class="truncate"><i class="fas ${meta.metaIcon} text-amber-500 mr-1.5"></i>${escapeHtml(item.meta)}</span>
+                        <span class="text-navy-800 font-bold text-[11px] shrink-0 ml-2"><i class="fas fa-folder-open"></i> Buka</span>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function openLoginModal() {
+            document.getElementById('loginErrorMsg').classList.add('hidden');
+            document.getElementById('usernameInput').value = '';
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('passwordInput').type = 'password';
+            document.getElementById('passwordEyeIcon').className = 'fas fa-eye text-sm';
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('passwordInput');
+            const icon = document.getElementById('passwordEyeIcon');
+            if (input.type === 'password') { input.type = 'text'; icon.className = 'fas fa-eye-slash text-sm text-navy-900'; }
+            else { input.type = 'password'; icon.className = 'fas fa-eye text-sm'; }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('usernameInput').value.trim();
+            const pass = document.getElementById('passwordInput').value.trim();
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(res => {
+                    if (res && res.success) {
+                        isGuruLoggedIn = true;
+                        sessionStorage.setItem('smpn3batu_guru_auth', 'true');
+                        closeLoginModal();
+                        updateRoleUI();
+                        showToast('Berhasil masuk sebagai Guru!', 'success');
+                    } else {
+                        document.getElementById('loginErrorMsg').classList.remove('hidden');
+                    }
+                }).checkLogin(user, pass);
+            } else if (user === 'guru' && pass === 'smpn3batu123') {
+                isGuruLoggedIn = true;
+                sessionStorage.setItem('smpn3batu_guru_auth', 'true');
+                closeLoginModal();
+                updateRoleUI();
+                showToast('Berhasil masuk sebagai Guru!', 'success');
+            } else {
+                document.getElementById('loginErrorMsg').classList.remove('hidden');
+            }
+        }
+
+        function handleLogout() {
+            isGuruLoggedIn = false;
+            sessionStorage.removeItem('smpn3batu_guru_auth');
+            updateRoleUI();
+            showToast('Keluar ke Mode Siswa (View-Only).', 'info');
+        }
+
+        function openAddModal() {
+            if (!isGuruLoggedIn || currentTab === 'beranda') return;
+            document.getElementById('addModalTitle').textContent = CATEGORY_META[currentTab].formTitle;
+            document.getElementById('inputJudul').value = '';
+            document.getElementById('inputTag').value = '';
+            document.getElementById('inputMeta').value = '';
+            document.getElementById('inputDetail').value = '';
+            document.getElementById('inputFileType').value = currentTab === 'ebook' ? 'pdf' : 'none';
+            document.getElementById('inputFileUrl').value = '';
+            document.getElementById('inputLocalFile').value = '';
+            document.getElementById('selectedFileInfo').classList.add('hidden');
+            selectedFileBase64 = null; selectedFileMime = null; selectedFileName = null;
+            toggleAttachmentFields();
+            document.getElementById('addModal').classList.remove('hidden');
+            document.getElementById('addModal').classList.add('flex');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.add('hidden');
+            document.getElementById('addModal').classList.remove('flex');
+        }
+
+        function toggleAttachmentFields() {
+            const type = document.getElementById('inputFileType').value;
+            document.getElementById('attachmentInputGroup').classList.toggle('hidden', type === 'none');
+            document.getElementById('localFileUploadWrapper').classList.toggle('hidden', type === 'link');
+        }
+
+        function handleLocalFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            selectedFileName = file.name;
+            selectedFileMime = file.type || 'application/octet-stream';
+            const reader = new FileReader();
+            reader.onload = e => {
+                selectedFileBase64 = e.target.result.split(',')[1];
+                const infoEl = document.getElementById('selectedFileInfo');
+                infoEl.textContent = 'Siap diunggah ke Google Drive: ' + file.name;
+                infoEl.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleSaveData(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmitSave');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+
+            const itemObj = {
+                judul: document.getElementById('inputJudul').value.trim(),
+                tag: document.getElementById('inputTag').value.trim(),
+                meta: document.getElementById('inputMeta').value.trim(),
+                detail: document.getElementById('inputDetail').value.trim(),
+                fileType: document.getElementById('inputFileType').value,
+                fileName: selectedFileName || '',
+                fileUrl: document.getElementById('inputFileUrl').value.trim()
+            };
+
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(() => {
+                    google.script.run.withSuccessHandler(data => {
+                        portalData = data;
+                        updateStats();
+                        renderCards();
+                        closeAddModal();
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fas fa-save"></i> Simpan Data';
+                        showToast('Tersimpan ke Google Sheets & Google Drive!', 'success');
+                    }).getAllPortalData();
+                }).savePortalItem(currentTab, itemObj, selectedFileBase64, selectedFileMime);
+            }
+        }
+
+        function deleteItemByIndex(idx) {
+            const list = portalData[currentTab] || [];
+            const item = list[idx];
+            if (!item || !confirm('Hapus informasi ini dari database?')) return;
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.withSuccessHandler(() => {
+                    portalData[currentTab].splice(idx, 1);
+                    updateStats();
+                    renderCards();
+                    showToast('Data dihapus.', 'info');
+                }).deletePortalItem(currentTab, item.id);
+            }
+        }
+
+        function showItemDetailModal(categoryKey, item) {
+            const fType = item.fileType || 'none';
+            const fStyle = FILE_TYPE_STYLES[fType];
+
+            document.getElementById('viewerCategoryLabel').textContent = CATEGORY_META[categoryKey].title;
+            document.getElementById('viewerTitle').textContent = item.judul || '-';
+            document.getElementById('viewerTag').textContent = item.tag || '-';
+            document.getElementById('viewerMeta').textContent = item.meta || '-';
+            document.getElementById('viewerDetail').textContent = item.detail || '-';
+
+            const previewContainer = document.getElementById('viewerPreviewContainer');
+            const openTabBtn = document.getElementById('viewerOpenNewTabBtn');
+            const fileBadge = document.getElementById('viewerFileBadge');
+            const fileNameText = document.getElementById('viewerFileNameText');
+            previewContainer.innerHTML = '';
+            previewContainer.classList.add('hidden');
+            openTabBtn.classList.add('hidden');
+            openTabBtn.classList.remove('inline-flex');
+            fileBadge.classList.add('hidden');
+            fileNameText.textContent = item.fileName ? 'Lampiran: ' + item.fileName : '';
+
+            if (fType !== 'none' && item.fileUrl && fStyle) {
+                fileBadge.classList.remove('hidden');
+                fileBadge.innerHTML = '<i class="fas ' + fStyle.icon + ' mr-1"></i> ' + fStyle.label;
+                openTabBtn.href = item.fileUrl;
+                openTabBtn.classList.remove('hidden');
+                openTabBtn.classList.add('inline-flex');
+
+                previewContainer.classList.remove('hidden');
+                if (fType === 'jpg') {
+                    previewContainer.innerHTML = '<div class="p-3 bg-slate-900 flex justify-center"><img src="' + escapeHtml(item.fileUrl) + '" class="max-h-[420px] object-contain rounded-lg"></div>';
+                } else if (fType === 'pdf') {
+                    previewContainer.innerHTML = '<iframe src="' + escapeHtml(item.fileUrl) + '" class="w-full h-[420px] border-0"></iframe>';
+                } else if (fType === 'word') {
+                    previewContainer.innerHTML = '<iframe src="https://docs.google.com/gview?url=' + encodeURIComponent(item.fileUrl) + '&embedded=true" class="w-full h-[420px] border-0"></iframe>';
+                } else if (fType === 'link') {
+                    previewContainer.innerHTML = '<div class="p-6 text-center"><a href="' + escapeHtml(item.fileUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-block bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold px-4 py-2 rounded-xl">Buka Tautan Eksternal</a></div>';
+                }
+            }
+
+            document.getElementById('viewerModal').classList.remove('hidden');
+            document.getElementById('viewerModal').classList.add('flex');
+        }
+
+        function closeViewerModal() {
+            document.getElementById('viewerModal').classList.add('hidden');
+            document.getElementById('viewerModal').classList.remove('flex');
+            document.getElementById('viewerPreviewContainer').innerHTML = '';
+        }
+
+        function escapeHtml(str) {
+            return str ? String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;') : '';
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            document.getElementById('toastIcon').className = type === 'success' ? 'fas fa-check-circle text-emerald-400 text-base' : 'fas fa-info-circle text-gold-400 text-base';
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3500);
+        }
+
+        document.addEventListener('DOMContentLoaded', loadState);
+    </script>
+</body>
+</html>
